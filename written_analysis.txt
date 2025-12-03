@@ -1,0 +1,35 @@
+Written Analysis Comparing Heuristic Performance
+
+A* Heuristic Performance Comparative Analysis
+
+Methodology and Data Summary
+
+The A* algorithm was executed using three distinct admissible heuristics (Manhattan, Euclidean, and Chebyshev) across two standardized, weighted grid configurations. Performance was measured primarily by the number of nodes expanded, as this is the direct indicator of the heuristic's efficiency and informedness.
+
+Benchmarking Results (Nodes Expanded)
+Map Configuration         Heuristic    Nodes Expanded                     Execution Time (s) 	       Efficiency Rank
+Sparse Light           		 Manhattan             19           		      		    0.0001                  	   1st (Most Efficient)
+                  		 Euclidean             29            		  		    0.0001                	   2nd
+                  		 Chebyshev             87          		  		    0.0003                	   3rd (Least Efficient)
+
+Dense Heavy            		 Manhattan             32                           		    0.0001               	   1st (Most Efficient)
+				 Euclidean             38                          		    0.0001               	   2nd
+				 Chebyshev             77                          		    0.0003              	   3rd (Least Efficient)
+
+Findings and Detailed Analysis
+
+Optimal Performance: Manhattan Distance
+
+The Manhattan Distance heuristic consistently achieved the lowest number of expanded nodes, making it the most efficient and informed guide for this weighted grid environment. This is because Manhattan distance provides the most accurate admissible estimate for movement constrained to a grid, effectively pruning the search space and leading to minimal node expansions.
+
+Chebyshev Distance
+
+The Chebyshev Distance expanded the highest number of nodes in both configurations. This is due to severe underestimation of the path cost; Chebyshev is ideal for environments where diagonal steps cost the same as axial steps. In this weighted grid, the true cost accumulates to a much higher value, causing the algorithm to be misled and explore a significantly wider, non-promising region of the map.
+
+ Euclidean Distance 
+
+The Euclidean Distance performed moderately well, expanding slightly more nodes than Manhattan. This occurs because the Euclidean distance, while admissible, is a geometric estimate that underestimates the true cost more than Manhattan when movement is restricted to weighted grid lines.
+
+Conclusion and Recommendation
+
+For a weighted, 8-way grid pathfinding problem, the Manhattan heuristic is the superior choice. Its mathematical model best reflects the accumulated cost structure of the environment, resulting in the highest computational efficiency and the fewest expanded nodes.
